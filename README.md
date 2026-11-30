@@ -41,6 +41,16 @@ sync with the station config.
 ansible-playbook --ask-become-pass station.yml`
 ```
 
+## Repository layout
+
+`station.yml` applies one role per concern:
+
+- `base` – common CLI packages and tools
+- `dotfiles` – clones and installs the dotfiles repositories
+- `docker` – Docker Engine repository, package and group
+
+Roles live under `roles/`.
+
 > [!WARNING] If fingerprint reader authentication is enabled you may experience
 > ansible hanging when running commands. If this happens, disable fingerprint
 > authentication temporarily with `sudo pam-auth-update --disable fingerprint`

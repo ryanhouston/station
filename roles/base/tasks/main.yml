@@ -1,0 +1,42 @@
+---
+- name: Install base packages
+  become: true
+  ansible.builtin.apt:
+    name:
+      [
+        "bat",
+        "btop",
+        "eza",
+        "gh",
+        "git",
+        "htop",
+        "httpie",
+        "jq",
+        "ripgrep",
+        "stow",
+        "tmux",
+        "tree",
+        "zoxide",
+        "zsh",
+      ]
+
+- name: Add tldr man packages
+  community.general.npm:
+    name: tldr
+    global: true
+
+# Packages:
+# - asdf version manager - nodejs, golang, python default versions
+# - chafa - ascii diagrams renderer
+# - fzf
+# - gh - https://github.com/compscidr/ansible-github-cli/blob/main/roles/github_cli/tasks/main.yml
+# - ghostty
+# - mmdc - npm i @mermaid-js/mermaid-cli  - mermaid diagram generator
+# - neovim - latest
+# - scc - better cloc - https://github.com/boyter/scc?tab=readme-ov-file#install
+# - zsh + ohmyzsh
+# Apps
+# - Chrome
+# - 1Password
+# - Dropbox (replace with SyncThing)
+# - Obsidian

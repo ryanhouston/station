@@ -1,0 +1,15 @@
+---
+# Must ssh-add your github ssh key first to unlock it with password
+- name: Clone dotfiles
+  ansible.builtin.git:
+    dest: ~/Development/dotfiles
+    repo: git@github.com:ryanhouston/dotfiles.git
+    version: master
+  notify: Install dotfiles
+
+# Must ssh-add your github ssh key first to unlock it with password
+- name: Clone NeoVim config
+  ansible.builtin.git:
+    repo: git@github.com:ryanhouston/dotfiles-neovim.git
+    dest: "{{ xdg_config_dir }}/nvim"
+    version: main
