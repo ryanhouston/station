@@ -1,0 +1,7 @@
+Name: Fingerprint authentication
+Default: no
+Priority: 260
+Conflicts: fprint
+Auth-Type: Primary
+Auth:
+	[success=end default=ignore]	pam_fprintd.so max-tries={{ fprintd_pam_max_tries }} timeout={{ fprintd_pam_timeout }}

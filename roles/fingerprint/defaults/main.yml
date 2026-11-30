@@ -1,0 +1,5 @@
+---
+# pam_fprintd defaults; see pam_fprintd(8).
+fprintd_pam_max_tries: 3
+# pam_fprintd requires a minimum of 10 seconds.
+fprintd_pam_timeout: 30

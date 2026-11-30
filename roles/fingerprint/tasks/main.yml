@@ -1,0 +1,38 @@
+---
+- name: Install fingerprint packages
+  become: true
+  ansible.builtin.apt:
+    name:
+      - fprintd
+      - libpam-fprintd
+    state: present
+
+- name: Install fprintd PAM profile
+  become: true
+  ansible.builtin.template:
+    src: fprintd.j2
+    dest: /usr/share/pam-configs/fprintd
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Update PAM configuration
+
+- name: Read enabled PAM profiles
+  become: true
+  ansible.builtin.command:
+    cmd: debconf-show libpam-runtime
+  register: pam_runtime_debconf
+  changed_when: false
+  check_mode: false
+
+- name: Enable fingerprint PAM profile
+  become: true
+  ansible.builtin.command:
+    argv:
+      - pam-auth-update
+      - --enable
+      - fprintd
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+  when: "'fprintd' not in pam_runtime_debconf.stdout"
+  notify: Update PAM configuration

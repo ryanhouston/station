@@ -1,0 +1,9 @@
+---
+- name: Update PAM configuration
+  become: true
+  ansible.builtin.command:
+    argv:
+      - pam-auth-update
+      - --force
+  environment:
+    DEBIAN_FRONTEND: noninteractive

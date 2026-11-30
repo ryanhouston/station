@@ -14,3 +14,4 @@
     - base
     - dotfiles
     - docker
+    - fingerprint
