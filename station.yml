@@ -54,9 +54,11 @@
 
     # Packages:
     # - asdf version manager - nodejs, golang, python default versions
+    # - chafa - ascii diagrams renderer
     # - fzf
     # - gh - https://github.com/compscidr/ansible-github-cli/blob/main/roles/github_cli/tasks/main.yml
     # - ghostty
+    # - mmdc - npm i @mermaid-js/mermaid-cli  - mermaid diagram generator
     # - neovim - latest
     # - scc - better cloc - https://github.com/boyter/scc?tab=readme-ov-file#install
     # - zsh + ohmyzsh
